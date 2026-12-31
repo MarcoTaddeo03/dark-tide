@@ -1,0 +1,29 @@
+# dipendenze
+node_modules/
+
+# interfaccia compilata (si rigenera con `npm run build` / `npm start`)
+dist/
+
+# log e file temporanei
+*.log
+npm-debug.log*
+.vite/
+
+# variabili d'ambiente e segreti
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
+
+# editor
+.idea/
+.vscode/
+*.swp
+
+# impostazioni locali di Claude Code
+.claude/settings.local.json
+
+# testi revisionati (documento di lavoro, non parte del gioco)
+TESTI.md

@@ -1,0 +1,50 @@
+/* Il TELEFONO (vista del giocatore): per ora solo l'imbarco. */
+.phone {
+  min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 32px 28px; text-align: center;
+  background: radial-gradient(120% 80% at 50% 0, #17524f, var(--night) 70%);
+}
+.phone-logo { width: 132px; height: 132px; }
+.phone h1 { font: 44px/1 var(--caps); letter-spacing: .05em; margin-bottom: 14px; }
+.phone-lead { font-size: 20px; font-style: italic; color: var(--cream-dim); max-width: 20em; }
+.phone-name { font: 40px/1.1 var(--caps); color: var(--gold); }
+.phone-note { font-size: 18px; line-height: 1.4; color: var(--cream-dim); max-width: 19em; }
+.phone form { display: grid; gap: 14px; width: min(100%, 340px); }
+.phone input {
+  width: 100%; padding: 14px 16px; font: 24px var(--serif); text-align: center; color: var(--ink-brown);
+  background: var(--parchment); border: 2px solid #14100c; border-radius: 4px;
+}
+.phone-btn {
+  padding: 14px; font-size: 24px; color: var(--cream);
+  background: linear-gradient(#22857c, #114a46); border: 3px solid var(--cream); border-radius: 4px; box-shadow: 0 0 0 2px rgba(10, 8, 6, .75);
+}
+.phone-chip { position: fixed; left: 50%; top: max(12px, env(safe-area-inset-top)); translate: -50% 0; padding: 4px 16px; font: 18px var(--caps); color: var(--cream); background: rgba(8, 20, 24, .6); border-radius: 20px; }
+.phone-wait { position: fixed; left: 50%; top: max(8px, env(safe-area-inset-top)); translate: -50% 0; z-index: 4; display: flex; align-items: center; gap: 14px; padding: 5px 16px; font-size: 15px; color: var(--cream); white-space: nowrap; background: rgba(8, 20, 24, .66); border-radius: 20px; }
+.phone-wait button { font-style: italic; text-decoration: underline; text-underline-offset: 3px; opacity: .8; }
+.phone-claim { display: grid; gap: 8px; width: min(100%, 340px); }
+.phone-seat { display: flex; align-items: baseline; justify-content: space-between; padding: 10px 16px; color: #3a2414; background: var(--parchment); border: 2px solid #14100c; border-radius: 4px; }
+.phone-seat b { font: 22px var(--caps); font-weight: 400; }
+.phone-seat span { font-size: 16px; font-style: italic; opacity: .7; }
+.phone-claim .phone-lead { grid-column: auto; max-width: none; }
+.phone-code { letter-spacing: .3em; text-transform: uppercase; font-family: var(--caps) !important; }
+.phone-room { font: 18px var(--caps); letter-spacing: .12em; color: var(--gold); margin-top: -10px; }
+.phone-rooms { display: flex; gap: 18px; justify-content: center; }
+.phone-link { font-size: 18px; font-style: italic; color: var(--cream-dim); text-decoration: underline; text-underline-offset: 4px; padding: 6px; }
+
+/* telefono in orizzontale (schermo basso): logo a sinistra, titolo e modulo a destra, tutto più compatto */
+@media (orientation: landscape) and (max-height: 540px) {
+  .phone {
+    display: grid; grid-template-columns: auto minmax(0, 340px); grid-auto-rows: min-content; align-content: center; justify-content: center;
+    column-gap: clamp(20px, 6vw, 56px); row-gap: 8px; padding: 12px max(24px, env(safe-area-inset-right)) 12px max(24px, env(safe-area-inset-left));
+    text-align: left; background: radial-gradient(90% 120% at 25% 50%, #17524f, var(--night) 75%);
+  }
+  .phone-logo { grid-column: 1; grid-row: 1 / span 4; align-self: center; width: min(52vh, 190px); height: min(52vh, 190px); }
+  .phone h1 { grid-column: 2; font-size: 34px; margin-bottom: 2px; }
+  .phone-lead { grid-column: 2; font-size: 17px; max-width: none; }
+  .phone form, .phone-claim, .phone-room, .phone-rooms { grid-column: 2; width: 100%; gap: 10px; }
+  .phone-room { margin-top: 0; }
+  .phone-rooms { justify-content: flex-start; }
+  .phone-seat { padding: 6px 14px; }
+  .phone input { padding: 10px 14px; font-size: 21px; text-align: left; }
+  .phone-btn { padding: 10px; font-size: 21px; }
+}
